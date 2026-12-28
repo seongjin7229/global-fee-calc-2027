@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Seller Fee &amp; Net Profit Calculator — Etsy · Gumroad · Fiverr · Upwork</title>
+<meta name="description" content="Free seller fee and net profit calculator for 2027. Enter one sale price and compare what you actually keep on Etsy, Gumroad, Fiverr and Upwork — including a reverse calculator that shows the price you need to charge to hit your target net profit.">
+<meta name="theme-color" content="#0b2f5c">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://seongjin7229.github.io/global-fee-calc-2027/">
+<meta property="og:title" content="2027 Seller Fee &amp; Net Profit Calculator — Etsy · Gumroad · Fiverr · Upwork">
+<meta property="og:description" content="See what you keep after platform and processing fees — and the sale price you need for your target net profit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seongjin7229.github.io/global-fee-calc-2027/">
+<meta property="og:site_name" content="Seller Fee &amp; Net Profit Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://seongjin7229.github.io/global-fee-calc-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 Seller Fee &amp; Net Profit Calculator — Etsy, Gumroad, Fiverr, Upwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 Seller Fee &amp; Net Profit Calculator">
+<meta name="twitter:description" content="Compare what you keep on Etsy, Gumroad, Fiverr and Upwork — and the price you need for your target net.">
+<meta name="twitter:image" content="https://seongjin7229.github.io/global-fee-calc-2027/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 Seller Fee & Net Profit Calculator",
+  "url": "https://seongjin7229.github.io/global-fee-calc-2027/",
+  "description": "Free seller fee and net profit calculator. Compare Etsy, Gumroad, Fiverr and Upwork fees at a given sale price and find the price needed to hit a target net profit.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2f5c'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700'%3E%25%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0b2f5c;
+    --navy-2: #164a86;
+    --blue: #2563eb;
+    --blue-soft: #eaf1fe;
+    --ink: #172033;
+    --muted: #5b667a;
+    --line: #dde3ee;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ok: #0c7a54;
+    --ok-bg: #e5f6ee;
+    --warn: #b45309;
+    --warn-bg: #fff4e0;
+    --danger: #b91c1c;
+    --radius: 18px;
+    --shadow: 0 6px 24px rgba(11, 47, 92, .08);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #12417a 58%, #1f5fae 100%);
+    color: #fff;
+    padding: 28px 0 22px;
+  }
+  .hero .eyebrow { margin: 0 0 6px; font-size: 13px; letter-spacing: .03em; color: #cfe0ff; font-weight: 600; text-transform: uppercase; }
+  .hero h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+  .hero h1 span { display: inline-block; }
+  .hero .sub { margin: 10px 0 14px; max-width: 680px; color: #e3ecff; font-size: 15px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+  .chips li {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; align-items: start; }
+  @media (min-width: 960px) {
+    .layout { grid-template-columns: .92fr 1.08fr; }
+    .results { position: sticky; top: 16px; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -.01em; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+
+  /* Form */
+  .field { margin-bottom: 14px; }
+  .label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .label small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .money-input, .unit-input {
+    display: flex; align-items: center; gap: 4px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 0 12px;
+  }
+  .money-input:focus-within, .unit-input:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .money-input input, .unit-input input {
+    width: 100%; border: 0; outline: none; background: transparent;
+    padding: 10px 0; font-size: 18px; font-weight: 700; text-align: right;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .money-input input::-webkit-outer-spin-button, .money-input input::-webkit-inner-spin-button,
+  .unit-input input::-webkit-outer-spin-button, .unit-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .money-input span, .unit-input span { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .presets button, .reset {
+    border: 1px solid var(--line); background: #f8fafd; border-radius: 999px;
+    padding: 5px 11px; font-size: 12.5px; font-weight: 600; color: var(--navy);
+  }
+  .presets button:hover { background: var(--blue-soft); border-color: #b9ccf5; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+
+  details.adv { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px; }
+  details.adv summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--navy); }
+  details.adv .adv-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 10px; }
+  .fee-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #fbfcfe; }
+  .fee-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+  .fee-name .tag { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .fee-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .fee-fields { grid-template-columns: repeat(5, 1fr); } }
+  .fee-fields label { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; }
+  .fee-fields input {
+    width: 100%; margin-top: 3px; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 9px;
+    font-size: 14px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .fee-fields input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .reset { margin-top: 4px; border-radius: 12px; padding: 9px 14px; }
+  .reset:hover { background: var(--blue-soft); }
+
+  /* Results */
+  .results { border-top: 5px solid var(--blue); }
+  .results .eyebrow { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--blue); text-transform: uppercase; }
+  .callout {
+    background: var(--ok-bg); border: 1px solid #bfe3d0; color: #0b5e42;
+    border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 4px 0 12px;
+  }
+  .callout strong { font-weight: 800; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-size: 12px; color: var(--muted); padding-bottom: 4px; }
+  .compare { min-width: 560px; }
+  .compare th {
+    text-align: right; font-size: 11.5px; letter-spacing: .02em; color: var(--muted);
+    font-weight: 700; text-transform: uppercase; padding: 6px 6px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap;
+  }
+  .compare th:first-child, .compare td:first-child { text-align: left; }
+  .compare td { padding: 12px 6px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; text-align: right; }
+  .compare tr:last-child td { border-bottom: 0; }
+  .compare tr.best td { background: #f4fbf7; }
+  .compare tr.best td:first-child { border-radius: 10px 0 0 10px; }
+  .compare tr.best td:last-child { border-radius: 0 10px 10px 0; }
+  .p-name { font-weight: 800; font-size: 14.5px; color: var(--navy); }
+  .p-tag { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+  .p-break { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .best-chip {
+    display: inline-block; background: var(--ok); color: #fff; font-size: 10.5px; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px; margin-left: 6px; letter-spacing: .02em; vertical-align: 2px;
+  }
+  .num-big { font-weight: 800; font-size: 15px; color: var(--ink); white-space: nowrap; }
+  .num-neg { color: var(--danger); }
+  .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .bar { display: block; width: 74px; height: 6px; border-radius: 999px; background: #e5ecf7; margin: 4px 0 0 auto; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #1a8f68, #2563eb); border-radius: 999px; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+  .note strong { color: #2a3548; }
+
+  /* Info sections */
+  .info { display: grid; gap: 16px; margin: 18px auto 8px; }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 10px; }
+  .rev-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fbfcfe; }
+  .rev-card.rev-best { border-color: #9ed4ba; background: var(--ok-bg); }
+  .rev-head { font-weight: 800; font-size: 13px; color: var(--navy); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .rev-tag { font-weight: 600; font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
+  .rev-price { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -.01em; }
+  .rev-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .mini-chip { display: inline-block; background: var(--ok); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+  .ref-table { min-width: 640px; font-size: 13px; }
+  .ref-table th { text-align: left; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; padding: 6px 8px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+  .ref-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ref-table tr:last-child td { border-bottom: 0; }
+  .ref-table .num { text-align: right; white-space: nowrap; }
+  .ref-table .ref-note { font-size: 12px; color: var(--muted); min-width: 220px; }
+  .info ul { margin: 0; padding-left: 18px; }
+  .info li { margin-bottom: 6px; font-size: 14px; }
+  .info a { color: var(--blue); word-break: break-word; }
+  .updated { font-size: 12.5px; color: var(--muted); }
+
+  footer { background: #0b2347; color: #c5d4ee; margin-top: 22px; padding: 20px 0; font-size: 12.5px; }
+  footer .wrap div { margin-bottom: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2027 Freelancer &amp; Digital Seller Tool · USD</p>
+    <h1>Seller Fee &amp; Net Profit Calculator</h1>
+    <p class="sub">Enter one sale price and see what you actually keep on Etsy, Gumroad, Fiverr and Upwork — then check the price you need to charge to hit your target net profit.</p>
+    <ul class="chips">
+      <li>Live fee breakdown</li>
+      <li>Side-by-side comparison</li>
+      <li>Reverse price calculator</li>
+      <li>Editable official rates</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card inputs" aria-labelledby="inputTitle">
+    <h2 id="inputTitle">Your sale</h2>
+    <div class="field">
+      <label class="label" for="price">Sale price / order value (USD)</label>
+      <div class="money-input"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="100"></div>
+      <div class="presets" aria-label="Quick price presets">
+        <button type="button" data-price="10">$10</button>
+        <button type="button" data-price="25">$25</button>
+        <button type="button" data-price="50">$50</button>
+        <button type="button" data-price="100">$100</button>
+        <button type="button" data-price="250">$250</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label class="label" for="orders">Orders per month <small>optional</small></label>
+        <div class="unit-input"><input id="orders" type="number" inputmode="numeric" min="0" step="1" value="10"><span>orders</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="targetNet">Target net per sale (USD)</label>
+        <div class="money-input"><span>$</span><input id="targetNet" type="number" inputmode="decimal" min="0" step="0.01" value="80"></div>
+      </div>
+    </div>
+    <p class="hint">The reverse calculator below uses "Target net per sale". "Orders per month" only multiplies the monthly net column.</p>
+
+    <details class="adv">
+      <summary>Advanced: edit fee settings (official defaults loaded)</summary>
+      <p class="adv-note">Official rates reviewed 2026-12-29 are pre-filled. If your country, contract or plan differs — or a platform changes its fee — type your own values here. Percentages are charged on the sale price; fixed amounts are charged once per order.</p>
+      <div id="feeEditor"></div>
+      <button type="button" id="resetFees" class="reset">Reset fees to official defaults</button>
+    </details>
+  </section>
+
+  <section class="card results" aria-live="polite" aria-labelledby="resultTitle">
+    <p class="eyebrow" id="resultEyebrow">At a sale price of $100.00</p>
+    <h2 id="resultTitle">What you keep</h2>
+    <div id="bestCallout" class="callout"></div>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption>Fees deducted from the sale price (USD). Sorted in the order listed; the best net is highlighted.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Total fees</th>
+            <th scope="col">Net profit</th>
+            <th scope="col">You keep</th>
+            <th scope="col">Monthly net</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="tableNote">Fees are estimates calculated from the rates in "Advanced". Taxes (income tax, VAT, sales tax), shipping, ads, currency conversion and withdrawal fees are not included. Always confirm on the platform's official fee page before setting a price.</p>
+  </section>
+</main>
+
+<section class="wrap info">
+  <article class="card" id="reverse">
+    <h2>Reverse calculator — price for your target net</h2>
+    <p>To keep <strong id="targetEcho">$80.00</strong> per sale, charge at least the price shown for each platform. Prices are rounded up to the cent so your net reaches the target.</p>
+    <div id="reverseResults" class="rev-grid"></div>
+    <p class="note">Formula: required price = (target net + fixed fees) ÷ (1 − total percentage fee). If a fee setting reaches 100% or more, no price can reach the target.</p>
+  </article>
+
+  <article class="card">
+    <h2>Fee settings currently used</h2>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <caption class="sr-only">Current platform fee settings</caption>
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Platform fee</th>
+            <th scope="col">Payment processing</th>
+            <th scope="col">Fixed / order</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody id="feeReferenceBody"></tbody>
+      </table>
+    </div>
+    <p class="updated">Rates reviewed on 2026-12-29 against official platform help pages. Percentages and fixed amounts above are what the calculator is using right now — if you edited them in "Advanced", those edit values appear here.</p>
+  </article>
+
+  <article class="card">
+    <h2>What's not included</h2>
+    <ul>
+      <li><strong>Income tax, VAT / sales tax</strong> — set aside your own tax rate; this tool only shows platform fees.</li>
+      <li><strong>Etsy Offsite Ads, currency conversion and fee VAT</strong> — add them to the Etsy platform % field if they apply to you.</li>
+      <li><strong>Withdrawal / payout fees</strong> — e.g. Fiverr: PayPal $0 (min $1), bank transfer via Payoneer $1 USD wire or $3 local currency (min $20), Payoneer Account $3 (min $10), up to $5,000 per withdrawal. Add them to "Fixed / order" if you want them in the math.</li>
+      <li><strong>Upwork Connects</strong> — $0.15 each (10 free per month) for submitting proposals; not a per-order fee.</li>
+      <li><strong>Shipping, refunds, tips, chargebacks and subscription discounts</strong>.</li>
+      <li><strong>Gumroad volume tier</strong> — above $20,000/month in direct sales, the direct fee drops to 5% + $0.50; lower the Gumroad platform % field if that applies.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Sources (reviewed 2026-12-29)</h2>
+    <ul>
+      <li>Etsy — Payment Processing Fees (South Korea: 6.5% + $0.30): <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" rel="noopener" target="_blank">help.etsy.com</a></li>
+      <li>Etsy — Fees &amp; Payments Policy (transaction fee 6.5%, listing fee $0.20): <a href="https://www.etsy.com/legal/fees/" rel="noopener" target="_blank">etsy.com/legal/fees</a></li>
+      <li>Etsy — Countries Eligible for Etsy Payments (South Korea requires Payoneer): <a href="https://help.etsy.com/hc/en-us/articles/115015710408-Countries-Eligible-for-Etsy-Payments" rel="noopener" target="_blank">help.etsy.com</a></li>
+      <li>Gumroad — Fees (10% + $0.50 direct; 30% Discover): <a href="https://gumroad.com/help/article/66-gumroads-fees" rel="noopener" target="_blank">gumroad.com/help</a></li>
+      <li>Gumroad — Getting paid (Korea, KRW bank payout): <a href="https://gumroad.com/help/article/13-getting-paid" rel="noopener" target="_blank">gumroad.com/help</a></li>
+      <li>Fiverr — Withdrawing your earnings &amp; payout methods (seller fee 20%): <a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" rel="noopener" target="_blank">help.fiverr.com</a></li>
+      <li>Upwork — Freelancer Service Fee (0–15% per contract): <a href="https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee" rel="noopener" target="_blank">support.upwork.com</a></li>
+      <li>Upwork — How to get paid: <a href="https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork" rel="noopener" target="_blank">support.upwork.com</a></li>
+    </ul>
+    <p class="note">This page is a free reference tool, not tax, legal or financial advice. Fee schedules change without notice — check the official links above before you rely on a number.</p>
+  </article>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Seller Fee &amp; Net Profit Calculator</strong> · Last reviewed 2026-12-29 · Single HTML file, no external libraries, no tracking.</div>
+    <div>Official fee figures only; anything unconfirmed is an editable input or a note. Estimates exclude taxes, shipping, ads and currency conversion.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Official defaults (reviewed 2026-12-29) ---------- */
+  var DEFAULT_PLATFORMS = [
+    {
+      id: 'etsy',
+      name: 'Etsy',
+      tag: 'South Korea seller (Payoneer)',
+      platformPct: 6.5, platformFixed: 0,
+      processingPct: 6.5, processingFixed: 0.30,
+      extraFixed: 0.20,
+      note: 'Transaction fee 6.5% + payment processing for South Korea 6.5% + $0.30. A $0.20 listing fee is included per order. Offsite Ads, currency conversion and VAT on fees are not included.'
+    },
+    {
+      id: 'gumroad_direct',
+      name: 'Gumroad',
+      tag: 'Direct sale',
+      platformPct: 10, platformFixed: 0.50,
+      processingPct: 2.9, processingFixed: 0.30,
+      extraFixed: 0,
+      note: 'Direct sale: 10% + $0.50 platform fee + 2.9% + $0.30 card processing. Over $20,000/month the direct fee drops to 5% + $0.50 — lower the platform % if that applies.'
+    },
+    {
+      id: 'gumroad_discover',
+      name: 'Gumroad',
+      tag: 'Discover marketplace',
+      platformPct: 30, platformFixed: 0,
+      processingPct: 0, processingFixed: 0,
+      extraFixed: 0,
+      note: 'Sales made through the Gumroad Discover marketplace: 30% total, card processing included.'
+    },
+    {
+      id: 'fiverr',
+      name: 'Fiverr',
+      tag: 'Service order',
+      platformPct: 20, platformFixed: 0,
+      processingPct: 0, processingFixed: 0,
+      extraFixed: 0,
+      note: 'Seller fee 20% on every order. Withdrawal fees are separate (PayPal $0, min $1; bank transfer via Payoneer $1 USD wire or $3 local currency, min $20; Payoneer Account $3, min $10; up to $5,000 per withdrawal). Earnings clear after 14 days.'
+    },
+    {
+      id: 'upwork',
+      name: 'Upwork',
+      tag: 'Contract (0–15%; default 10%)',
+      platformPct: 10, platformFixed: 0,
+      processingPct: 0, processingFixed: 0,
+      extraFixed: 0,
+      note: 'Freelancer service fee is 0–15% per contract, set when the contract starts (about 10% is typical). The field defaults to 10% — change it to your contract rate. Connects ($0.15 each, 10 free/month) and withdrawal fees are separate.'
+    }
+  ];
+
+  var DEFAULT_PRICE = 100;
+  var DEFAULT_ORDERS = 10;
+  var DEFAULT_TARGET = 80;
+  var FIELDS = ['platformPct', 'platformFixed', 'processingPct', 'processingFixed', 'extraFixed'];
+
+  function clonePlatforms() {
+    var out = [];
+    for (var i = 0; i < DEFAULT_PLATFORMS.length; i++) {
+      var src = DEFAULT_PLATFORMS[i];
+      var copy = {};
+      for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) copy[k] = src[k]; }
+      out.push(copy);
+    }
+    return out;
+  }
+
+  function round2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+  function ceilCent(x) { return Math.ceil((x - 1e-9) * 100) / 100; }
+
+  /* ---------- Core math (pure functions) ---------- */
+  function calcPlatform(price, pf) {
+    var p = Math.max(0, Number(price) || 0);
+    var platformFee = round2(p * (Number(pf.platformPct) || 0) / 100 + (Number(pf.platformFixed) || 0));
+    var processingFee = round2(p * (Number(pf.processingPct) || 0) / 100 + (Number(pf.processingFixed) || 0));
+    var extraFee = round2(Number(pf.extraFixed) || 0);
+    var totalFees = round2(platformFee + processingFee + extraFee);
+    var net = round2(p - totalFees);
+    var feePct = p > 0 ? round2(totalFees / p * 100) : 0;
+    var netMarginPct = p > 0 ? round2(net / p * 100) : 0;
+    return {
+      platformFee: platformFee,
+      processingFee: processingFee,
+      extraFee: extraFee,
+      totalFees: totalFees,
+      net: net,
+      feePct: feePct,
+      netMarginPct: netMarginPct
+    };
+  }
+
+  function requiredPrice(targetNet, pf) {
+    var totalPct = (Number(pf.platformPct) || 0) + (Number(pf.processingPct) || 0);
+    var totalFixed = (Number(pf.platformFixed) || 0) + (Number(pf.processingFixed) || 0) + (Number(pf.extraFixed) || 0);
+    var keepRate = 1 - totalPct / 100;
+    if (keepRate <= 0) return null;
+    return ceilCent((Math.max(0, Number(targetNet) || 0) + totalFixed) / keepRate);
+  }
+
+  function compare(price, platforms, ordersPerMonth) {
+    var orders = Math.max(0, Number(ordersPerMonth) || 0);
+    var rows = [];
+    for (var i = 0; i < platforms.length; i++) {
+      var pf = platforms[i];
+      var r = calcPlatform(price, pf);
+      r.id = pf.id;
+      r.name = pf.name;
+      r.tag = pf.tag;
+      r.feeNote = pf.note;
+      r.monthlyNet = round2(r.net * orders);
+      r.monthlyFees = round2(r.totalFees * orders);
+      rows.push(r);
+    }
+    return rows;
+  }
+
+  function bestIndex(rows) {
+    var best = -1, bestNet = -Infinity, ties = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].net > bestNet + 1e-9) { bestNet = rows[i].net; best = i; ties = 1; }
+      else if (Math.abs(rows[i].net - bestNet) < 1e-9) { ties++; }
+    }
+    return { index: best, ties: ties };
+  }
+
+  function buildReverse(targetNet, platforms) {
+    var out = [];
+    for (var i = 0; i < platforms.length; i++) {
+      var pf = platforms[i];
+      var req = requiredPrice(targetNet, pf);
+      var at = req == null ? null : calcPlatform(req, pf);
+      out.push({ id: pf.id, name: pf.name, tag: pf.tag, required: req, at: at });
+    }
+    out.sort(function (a, b) {
+      if (a.required == null && b.required == null) return 0;
+      if (a.required == null) return 1;
+      if (b.required == null) return -1;
+      return a.required - b.required;
+    });
+    return out;
+  }
+
+  /* ---------- Formatting ---------- */
+  function fmtMoney(n) {
+    var v = Number(n) || 0;
+    var neg = v < 0;
+    var s = Math.abs(round2(v)).toFixed(2);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + parts.join('.');
+  }
+  function fmtPct(n) {
+    var v = Number(n) || 0;
+    return (Math.round(v * 10) / 10).toFixed(1) + '%';
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- Expose for tests ---------- */
+  if (typeof globalThis !== 'undefined') {
+    globalThis.FeeCalc = {
+      DEFAULT_PLATFORMS: DEFAULT_PLATFORMS,
+      clonePlatforms: clonePlatforms,
+      calcPlatform: calcPlatform,
+      requiredPrice: requiredPrice,
+      compare: compare,
+      bestIndex: bestIndex,
+      buildReverse: buildReverse,
+      fmtMoney: fmtMoney,
+      fmtPct: fmtPct,
+      round2: round2,
+      ceilCent: ceilCent
+    };
+  }
+
+  /* ---------- DOM app ---------- */
+  if (typeof document === 'undefined' || !document.getElementById) return;
+
+  var state = {
+    price: DEFAULT_PRICE,
+    orders: DEFAULT_ORDERS,
+    targetNet: DEFAULT_TARGET,
+    platforms: clonePlatforms()
+  };
+
+  function byId(id) { return document.getElementById(id); }
+  function num(id, fallback) {
+    var el = byId(id);
+    if (!el) return fallback;
+    var v = parseFloat(el.value);
+    return isFinite(v) ? Math.max(0, v) : 0;
+  }
+
+  function readInputs() {
+    state.price = num('price', 0);
+    state.orders = num('orders', 0);
+    state.targetNet = num('targetNet', 0);
+  }
+
+  function renderTable() {
+    var rows = compare(state.price, state.platforms, state.orders);
+    var b = bestIndex(rows);
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var isBest = (i === b.index && b.ties === 1);
+      var negClass = r.net < 0 ? ' num-neg' : '';
+      var barW = Math.max(0, Math.min(100, r.netMarginPct));
+      var breakParts = [];
+      if (r.platformFee > 0) breakParts.push('Platform ' + fmtMoney(r.platformFee));
+      if (r.processingFee > 0) breakParts.push('Processing ' + fmtMoney(r.processingFee));
+      if (r.extraFee > 0) breakParts.push('Fixed ' + fmtMoney(r.extraFee));
+      if (breakParts.length === 0) breakParts.push('No fees');
+      html += '<tr' + (isBest ? ' class="best"' : '') + ' data-platform="' + esc(r.id) + '">' +
+        '<td><span class="p-name">' + esc(r.name) + (isBest ? '<span class="best-chip">Best net</span>' : '') + '</span>' +
+          '<span class="p-tag">' + esc(r.tag) + '</span>' +
+          '<span class="p-break">' + esc(breakParts.join(' · ')) + '</span></td>' +
+        '<td>' + fmtMoney(r.totalFees) + '<span class="sub">' + fmtPct(r.feePct) + ' of price</span></td>' +
+        '<td><span class="num-big' + negClass + '">' + fmtMoney(r.net) + '</span></td>' +
+        '<td>' + fmtPct(r.netMarginPct) + '<span class="bar"><i style="width:' + barW.toFixed(1) + '%"></i></span></td>' +
+        '<td>' + fmtMoney(r.monthlyNet) + '<span class="sub">' + state.orders + ' orders</span></td>' +
+      '</tr>';
+    }
+    byId('compareBody').innerHTML = html;
+    byId('resultEyebrow').textContent = 'At a sale price of ' + fmtMoney(state.price);
+
+    if (b.index >= 0) {
+      var best = rows[b.index];
+      var callout;
+      if (b.ties > 1) {
+        callout = 'Tie at the top: ' + b.ties + ' platforms pay you <strong>' + fmtMoney(best.net) + '</strong> on a ' + fmtMoney(state.price) + ' sale.';
+      } else {
+        callout = 'Best net at ' + fmtMoney(state.price) + ': <strong>' + esc(best.name) + '</strong> (' + esc(best.tag) + ') — you keep <strong>' + fmtMoney(best.net) + '</strong> (' + fmtPct(best.netMarginPct) + ').';
+      }
+      byId('bestCallout').innerHTML = callout;
+    } else {
+      byId('bestCallout').innerHTML = '';
+    }
+  }
+
+  function renderReverse() {
+    byId('targetEcho').textContent = fmtMoney(state.targetNet);
+    var rev = buildReverse(state.targetNet, state.platforms);
+    var minReq = null;
+    for (var i = 0; i < rev.length; i++) {
+      if (rev[i].required != null && (minReq == null || rev[i].required < minReq)) minReq = rev[i].required;
+    }
+    var html = '';
+    for (var j = 0; j < rev.length; j++) {
+      var x = rev[j];
+      var isBest = (x.required != null && x.required === minReq);
+      html += '<div class="rev-card' + (isBest ? ' rev-best' : '') + '" data-platform="' + esc(x.id) + '">' +
+        '<div class="rev-head">' + esc(x.name) + (isBest ? '<span class="mini-chip">Lowest price</span>' : '') +
+          '<span class="rev-tag">' + esc(x.tag) + '</span></div>';
+      if (x.required == null) {
+        html += '<div class="rev-price">—</div><div class="rev-sub">Not possible at 100%+ fees</div>';
+      } else {
+        html += '<div class="rev-price">' + fmtMoney(x.required) + '</div>' +
+          '<div class="rev-sub">Fees ' + fmtMoney(x.at.totalFees) + ' · Net ' + fmtMoney(x.at.net) + '</div>';
+      }
+      html += '</div>';
+    }
+    byId('reverseResults').innerHTML = html;
+  }
+
+  function renderFeeReference() {
+    var html = '';
+    for (var i = 0; i < state.platforms.length; i++) {
+      var pf = state.platforms[i];
+      html += '<tr>' +
+        '<td><strong>' + esc(pf.name) + '</strong><br><span class="sub">' + esc(pf.tag) + '</span></td>' +
+        '<td class="num">' + fmtPct(pf.platformPct) + (pf.platformFixed ? ' + ' + fmtMoney(pf.platformFixed) : '') + '</td>' +
+        '<td class="num">' + fmtPct(pf.processingPct) + (pf.processingFixed ? ' + ' + fmtMoney(pf.processingFixed) : '') + '</td>' +
+        '<td class="num">' + fmtMoney(pf.extraFixed) + '</td>' +
+        '<td class="ref-note">' + esc(pf.note) + '</td>' +
+      '</tr>';
+    }
+    byId('feeReferenceBody').innerHTML = html;
+  }
+
+  function renderEditor() {
+    var html = '';
+    for (var i = 0; i < state.platforms.length; i++) {
+      var pf = state.platforms[i];
+      html += '<div class="fee-row" data-row="' + esc(pf.id) + '">' +
+        '<div class="fee-name"><strong>' + esc(pf.name) + '</strong><span class="tag">' + esc(pf.tag) + '</span></div>' +
+        '<div class="fee-fields">' +
+          '<label>Platform % <input type="number" inputmode="decimal" min="0" step="0.1" data-platform="' + esc(pf.id) + '" data-field="platformPct" value="' + pf.platformPct + '"></label>' +
+          '<label>Platform $ <input type="number" inputmode="decimal" min="0" step="0.01" data-platform="' + esc(pf.id) + '" data-field="platformFixed" value="' + pf.platformFixed + '"></label>' +
+          '<label>Processing % <input type="number" inputmode="decimal" min="0" step="0.1" data-platform="' + esc(pf.id) + '" data-field="processingPct" value="' + pf.processingPct + '"></label>' +
+          '<label>Processing $ <input type="number" inputmode="decimal" min="0" step="0.01" data-platform="' + esc(pf.id) + '" data-field="processingFixed" value="' + pf.processingFixed + '"></label>' +
+          '<label>Fixed / order $ <input type="number" inputmode="decimal" min="0" step="0.01" data-platform="' + esc(pf.id) + '" data-field="extraFixed" value="' + pf.extraFixed + '"></label>' +
+        '</div>' +
+      '</div>';
+    }
+    byId('feeEditor').innerHTML = html;
+  }
+
+  function findPlatform(id) {
+    for (var i = 0; i < state.platforms.length; i++) {
+      if (state.platforms[i].id === id) return state.platforms[i];
+    }
+    return null;
+  }
+
+  function renderAll() {
+    readInputs();
+    renderTable();
+    renderReverse();
+    renderFeeReference();
+  }
+
+  function init() {
+    renderEditor();
+    var liveIds = ['price', 'orders', 'targetNet'];
+    for (var i = 0; i < liveIds.length; i++) {
+      var el = byId(liveIds[i]);
+      if (el && el.addEventListener) el.addEventListener('input', renderAll);
+    }
+    var feeEditor = byId('feeEditor');
+    if (feeEditor && feeEditor.addEventListener) {
+      feeEditor.addEventListener('input', function (ev) {
+        var t = ev && ev.target;
+        if (!t || !t.getAttribute) return;
+        var pid = t.getAttribute('data-platform');
+        var field = t.getAttribute('data-field');
+        if (!pid || !field) return;
+        var ok = false;
+        for (var f = 0; f < FIELDS.length; f++) { if (FIELDS[f] === field) ok = true; }
+        if (!ok) return;
+        var pf = findPlatform(pid);
+        if (!pf) return;
+        var v = parseFloat(t.value);
+        pf[field] = isFinite(v) ? Math.max(0, v) : 0;
+        renderTable();
+        renderReverse();
+        renderFeeReference();
+      });
+    }
+    var reset = byId('resetFees');
+    if (reset && reset.addEventListener) {
+      reset.addEventListener('click', function () {
+        state.platforms = clonePlatforms();
+        renderEditor();
+        renderTable();
+        renderReverse();
+        renderFeeReference();
+      });
+    }
+    if (document.querySelectorAll) {
+      var presets = document.querySelectorAll('[data-price]');
+      for (var p = 0; p < presets.length; p++) {
+        presets[p].addEventListener('click', function () {
+          var v = parseFloat(this.getAttribute('data-price'));
+          var priceEl = byId('price');
+          if (priceEl && isFinite(v)) {
+            priceEl.value = String(v);
+            renderAll();
+          }
+        });
+      }
+    }
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
