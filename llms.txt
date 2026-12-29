@@ -1,0 +1,30 @@
+# 2027 Seller Fee & Net Profit Calculator
+
+> Free calculator for 2027 seller fees on Etsy, Gumroad, Fiverr and Upwork. Enter one sale price to see total fees and what you keep, plus a reverse calculator that shows the price needed for a target net profit. Rates reviewed 2026-12-29.
+
+## Main page
+- [2027 Seller Fee & Net Profit Calculator](https://seongjin7229.github.io/global-fee-calc-2027/): enter a sale price (USD), compare total fees and net profit across Etsy, Gumroad (direct and Discover), Fiverr and Upwork, and use the reverse calculator to price for a target net. Rates are editable; no sign-up or install.
+
+## Key facts (rates reviewed 2026-12-29)
+- Etsy (South Korea seller, Payoneer): 6.5% transaction fee + 6.5% payment processing + $0.30 per order + $0.20 listing fee per order. On a $100 sale: $13.50 in fees, $86.50 kept.
+- Gumroad direct: 10% + $0.50 + 2.9% + $0.30 card processing. On $100: $13.70 in fees, $86.30 kept. Above $20,000/month in direct sales, the direct fee drops to 5% + $0.50.
+- Gumroad Discover: 30% total (card processing included). On $100: $30.00 in fees, $70.00 kept.
+- Fiverr: 20% seller fee on every order. On $100: $20.00 in fees, $80.00 kept. Withdrawal fees are separate.
+- Upwork: freelancer service fee 0–15% per contract, set when the contract starts (about 10% typical; the calculator defaults to 10%). At 10%: $90.00 kept on $100. Connects ($0.15 each, 10 free/month) are separate.
+- Reverse formula: required price = (target net + fixed fees) ÷ (1 − total percentage fee). To keep $80: Etsy $92.53, Gumroad direct $92.77, Fiverr $100.00, Upwork (10%) $88.89, Gumroad Discover $114.29.
+
+## Not included
+- Income tax, VAT/sales tax, shipping, ads, currency conversion, withdrawal fees, Etsy Offsite Ads, Upwork Connects, the Gumroad volume tier, refunds, chargebacks and tips.
+
+## Sources (reviewed 2026-12-29)
+- Etsy — Payment Processing Fees: https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy
+- Etsy — Fees & Payments Policy: https://www.etsy.com/legal/fees/
+- Etsy — Countries Eligible for Etsy Payments: https://help.etsy.com/hc/en-us/articles/115015710408-Countries-Eligible-for-Etsy-Payments
+- Gumroad — Fees: https://gumroad.com/help/article/66-gumroads-fees
+- Gumroad — Getting paid: https://gumroad.com/help/article/13-getting-paid
+- Fiverr — Withdrawing your earnings: https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods
+- Upwork — Freelancer Service Fee: https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee
+- Upwork — How to get paid: https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork
+
+## Operator notes
+- A free reference tool, not tax, legal or financial advice. Fee schedules change without notice — check the official links before relying on a number.
